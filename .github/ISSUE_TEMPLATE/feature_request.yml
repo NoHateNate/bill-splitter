@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to the calculator
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a change to the page. Leave out names and other personal details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should the page do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered, if any.
