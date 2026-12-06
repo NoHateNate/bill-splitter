@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill splitter</title>
+  <meta name="description" content="Split a restaurant bill with tip and tax. Even or uneven shares, calculated in your browser.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe4">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12110f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="mast">
+      <p class="kicker">Tip calculator</p>
+      <h1>Split the bill</h1>
+      <p class="lede">Even shares, or each person pays for what they ordered. The shares add up exactly, and any leftover is shown.</p>
+    </header>
+
+    <div class="layout">
+      <form id="bill-form" class="card" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency" name="currency">
+            <option value="USD" data-unit="dollar" selected>USD — US dollar</option>
+            <option value="EUR" data-unit="euro">EUR — Euro</option>
+            <option value="GBP" data-unit="pound">GBP — British pound</option>
+            <option value="CAD" data-unit="dollar">CAD — Canadian dollar</option>
+            <option value="AUD" data-unit="dollar">AUD — Australian dollar</option>
+            <option value="NZD" data-unit="dollar">NZD — New Zealand dollar</option>
+            <option value="CHF" data-unit="franc">CHF — Swiss franc</option>
+            <option value="JPY" data-unit="yen">JPY — Japanese yen</option>
+            <option value="CNY" data-unit="yuan">CNY — Chinese yuan</option>
+            <option value="INR" data-unit="rupee">INR — Indian rupee</option>
+            <option value="KRW" data-unit="won">KRW — South Korean won</option>
+            <option value="MXN" data-unit="peso">MXN — Mexican peso</option>
+            <option value="BRL" data-unit="real">BRL — Brazilian real</option>
+            <option value="SEK" data-unit="krona">SEK — Swedish krona</option>
+            <option value="NOK" data-unit="krone">NOK — Norwegian krone</option>
+            <option value="DKK" data-unit="krone">DKK — Danish krone</option>
+            <option value="SGD" data-unit="dollar">SGD — Singapore dollar</option>
+            <option value="HKD" data-unit="dollar">HKD — Hong Kong dollar</option>
+            <option value="ZAR" data-unit="rand">ZAR — South African rand</option>
+            <option value="PLN" data-unit="zloty">PLN — Polish zloty</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Split</legend>
+          <div class="segment">
+            <label class="segment-option">
+              <input type="radio" name="mode" value="even" checked>
+              <span>Even</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="mode" value="uneven">
+              <span>Uneven</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="bill-field">
+          <label for="bill">Bill</label>
+          <input id="bill" name="bill" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="0.00" aria-describedby="bill-hint bill-error">
+          <p id="bill-hint" class="hint">Pre-tax subtotal, before tip.</p>
+          <p id="bill-error" class="field-error" hidden></p>
+        </div>
+
+        <fieldset id="uneven-field" hidden>
+          <legend>What each person ordered</legend>
+          <p id="uneven-hint" class="hint">Enter each pre-tax price.</p>
+          <div id="people-list"></div>
+          <button type="button" class="add-person" id="add-person">Add person</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tip</legend>
+          <div class="tip-presets">
+            <button type="button" data-tip="15000" aria-pressed="false">15%</button>
+            <button type="button" data-tip="18000" aria-pressed="true">18%</button>
+            <button type="button" data-tip="20000" aria-pressed="false">20%</button>
+            <button type="button" data-tip="25000" aria-pressed="false">25%</button>
+          </div>
+          <div class="field">
+            <label for="tip">Tip percent</label>
+            <input id="tip" name="tip" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" autocapitalize="off" value="18" aria-describedby="tip-error">
+            <p id="tip-error" class="field-error" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tax</legend>
+          <div class="field">
+            <label for="tax">Tax percent</label>
+            <input id="tax" name="tax" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="0" aria-describedby="tax-hint tax-error">
+            <p id="tax-hint" class="hint">Optional. Tip is calculated on the pre-tax amount. Leave blank for no tax.</p>
+            <p id="tax-error" class="field-error" hidden></p>
+          </div>
+          <div class="segment" aria-label="How tax is applied">
+            <label class="segment-option">
+              <input type="radio" name="tax-mode" value="added" checked>
+              <span>Added on top</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="tax-mode" value="included">
+              <span>Included in the bill</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field" id="people-field">
+          <label for="people">People</label>
+          <input id="people" name="people" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" autocapitalize="off" value="2" aria-describedby="people-error">
+          <p id="people-error" class="field-error" hidden></p>
+        </div>
+
+        <div id="round-up-field">
+          <label class="check">
+            <input id="round-up" name="round-up" type="checkbox">
+            <span id="round-up-label">Round each share up to the next whole dollar. The extra goes to the tip.</span>
+          </label>
+        </div>
+      </form>
+
+      <section class="card receipt" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <div id="results">
+          <p id="result-summary" aria-live="polite">Enter a bill amount.</p>
+          <div id="result-detail"></div>
+        </div>
+        <div class="receipt-actions">
+          <button type="button" class="copy" id="copy-summary" disabled>Copy summary</button>
+          <p id="copy-status" class="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="colophon">
+      <p>Calculated on this device. Nothing is uploaded.</p>
+    </footer>
+  </div>
+
+  <template id="person-template">
+    <div class="person">
+      <div class="person-fields">
+        <label>
+          <span data-name-label>Name</span>
+          <input type="text" data-field="name" maxlength="40" autocomplete="off" spellcheck="false">
+        </label>
+        <label>
+          <span data-amount-label>Amount</span>
+          <input type="text" data-field="amount" inputmode="decimal" autocomplete="off" spellcheck="false" autocapitalize="off">
+        </label>
+      </div>
+      <p class="field-error" data-error hidden></p>
+      <button type="button" class="remove" data-remove>Remove</button>
+    </div>
+  </template>
+
+  <noscript>
+    <p class="noscript">Turn on JavaScript to calculate the split. The math still stays on this device.</p>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

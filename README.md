@@ -1,2 +1,42 @@
-# bill-splitter
-A simple tip calculator and bill splitter that runs in your browser.
+# Bill splitter
+
+A tip calculator and bill splitter that runs in the browser. No account, no tracking, and no build step.
+
+## Live demo
+
+https://nohatenate.github.io/bill-splitter/
+
+## What it does
+
+- Splits a bill evenly, or by what each person ordered.
+- Tip presets are 15%, 18%, 20%, and 25%, and you can type any other percent. The last tip percent is remembered in this browser.
+- Tax can already be included in the bill, or added on top. The tip is calculated on the pre-tax amount.
+- On an even split, each share can be rounded up to the next whole unit of currency. The extra is added to the tip.
+- On an uneven split, each person pays their subtotal plus a proportional share of the tax and the tip.
+- Amounts are calculated in minor units, so the shares add up to the total. Leftover units are assigned and shown.
+- Results update as you type. Copy a plain-text summary of the breakdown.
+- Numbers use the browser's locale. The currency picker defaults to USD.
+
+## Run it locally
+
+From this directory:
+
+```bash
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080/
+
+Use a local server. Opening `index.html` directly can block the page script.
+
+## Tests
+
+No install is required.
+
+```bash
+node --test
+```
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright bill-splitter contributors.
