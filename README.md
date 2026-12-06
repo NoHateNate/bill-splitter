@@ -6,6 +6,10 @@ A tip calculator and bill splitter that runs in the browser. No account, no trac
 
 https://nohatenate.github.io/bill-splitter/
 
+![Even split of an $84.50 bill with a 20% tip shared by 3 people](docs/even-split-desktop.png)
+
+![Uneven split on a phone-width screen, with Person 1 and Person 2 paying for what they ordered](docs/uneven-split-mobile.png)
+
 ## What it does
 
 - Splits a bill evenly, or by what each person ordered.
