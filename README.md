@@ -15,7 +15,7 @@ Install it from that page with the browser's install control, or Add to Home Scr
 ## What it does
 
 - Splits a bill evenly, or by what each person ordered.
-- Tip presets are 15%, 18%, 20%, and 25%, and you can type any other percent. The last tip percent is remembered in this browser.
+- Tip presets are 15%, 18%, 20%, 25%, and 30%, and you can type any other percent. The last tip percent is remembered in this browser.
 - Tax can already be included in the bill, or added on top. The tip is calculated on the pre-tax amount.
 - On an even split, each share can be rounded up to the next whole unit of currency. The extra is added to the tip.
 - On an uneven split, each person pays their subtotal plus a proportional share of the tax and the tip.
