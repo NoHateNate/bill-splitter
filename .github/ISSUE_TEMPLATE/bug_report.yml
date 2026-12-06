@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a problem with the calculator
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem so someone else can see it. The bill stays on your device; leave out names and other personal details.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a freshly opened page.
+      placeholder: |
+        1. Open the page
+        2. Choose Even or Uneven
+        3. Enter these amounts
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For example, Chrome on Android, or Safari on iPhone.
+      placeholder: Chrome on Windows
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: The copied summary helps. Leave out anything personal.
