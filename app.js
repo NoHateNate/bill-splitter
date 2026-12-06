@@ -650,3 +650,9 @@ peopleList.append(
   personTemplate.content.firstElementChild.cloneNode(true),
 );
 recalculate();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
+    // The calculator still runs if the worker cannot be installed.
+  });
+}
