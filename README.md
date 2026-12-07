@@ -20,7 +20,7 @@ Install it from that page with the browser's install control, or Add to Home Scr
 - On an even split, each share can be rounded up to the next whole unit of currency. The extra is added to the tip.
 - On an uneven split, each person pays their subtotal plus a proportional share of the tax and the tip.
 - Amounts are calculated in minor units, so the shares add up to the total. Leftover units are assigned and shown.
-- Results update as you type. Copy a plain-text summary of the breakdown.
+- Results update as you type. Copy a plain-text summary of the breakdown (or press `Ctrl`/`Cmd` + `Shift` + `C`).
 - Numbers use the browser's locale. The currency picker defaults to USD.
 
 ## Run it locally

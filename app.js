@@ -643,6 +643,14 @@ copyButton.addEventListener('click', async () => {
   fallback.textContent = latestSummary;
   fallback.focus();
 });
+document.addEventListener('keydown', (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'c') {
+    if (!copyButton.disabled) {
+      event.preventDefault();
+      copyButton.click();
+    }
+  }
+});
 
 tipInput.value = milliToInput(loadTip());
 peopleList.append(
