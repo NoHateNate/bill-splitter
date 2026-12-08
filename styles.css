@@ -273,7 +273,7 @@ input[aria-invalid="true"] {
 }
 
 .tip-presets button {
-  flex: 1 1 calc(25% - 0.5rem);
+  flex: 1 1 calc(20% - 0.5rem);
 }
 
 .tip-presets button[aria-pressed="true"] {
@@ -469,6 +469,7 @@ fieldset .field {
 @media (max-width: 420px) {
   .tip-presets button {
     flex-basis: calc(50% - 0.5rem);
+    max-width: calc(50% - 0.25rem);
   }
 
   .segment {
