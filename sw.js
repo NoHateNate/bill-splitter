@@ -1,5 +1,5 @@
 // Bump CACHE when a precached file changes so activate drops the previous cache.
-const CACHE = 'bill-splitter-v1';
+const CACHE = 'bill-splitter-v2';
 
 const SHELL = [
   './',
