@@ -60,7 +60,7 @@ describe('service worker', () => {
   const html = read('index.html');
 
   it('precaches the app shell under a versioned cache and deletes older ones', () => {
-    assert.match(source, /const CACHE = 'bill-splitter-v2'/);
+    assert.match(source, /const CACHE = 'bill-splitter-v3'/);
     assert.match(source, /cache\.addAll\(SHELL\)/);
     assert.match(source, /caches\.delete\(key\)/);
     assert.match(app, /serviceWorker\.register\('\.\/sw\.js'/);
