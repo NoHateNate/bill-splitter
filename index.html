@@ -3,25 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Bill splitter</title>
-  <meta name="description" content="Split a restaurant bill with tip and tax. Even or uneven shares, calculated in your browser.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe4">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12110f">
+  <meta name="description" content="Split a restaurant bill with tip and tax. Even or uneven shares, calculated in your browser. No sign-up and no tracking.">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101218" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Bill splitter">
+  <meta property="og:description" content="Split a restaurant bill with tip and tax. Runs in your browser, no sign-up, no tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nohatenate.github.io/bill-splitter/">
+  <meta property="og:image" content="https://nohatenate.github.io/bill-splitter/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bill splitter. Split a restaurant bill with tip and tax. Runs in your browser.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bill splitter">
+  <meta name="twitter:description" content="Split a restaurant bill with tip and tax. Runs in your browser, no sign-up, no tracking.">
+  <meta name="twitter:image" content="https://nohatenate.github.io/bill-splitter/og.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bill splitter">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page">
-    <header class="mast">
-      <p class="kicker">Tip calculator</p>
-      <h1>Split the bill</h1>
+  <a class="skip-link" href="#bill-form">Skip to the calculator</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#top">
+        <img src="logo.svg" width="32" height="32" alt="">
+        <span>Bill splitter</span>
+      </a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch color theme"></button>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Split a restaurant bill with tip and tax.</h1>
       <p class="lede">Even shares, or each person pays for what they ordered. The shares add up exactly, and any leftover is shown.</p>
-    </header>
+      <p class="privacy-note">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.2 5 6v5.2c0 4.3 2.8 7.4 7 8.6 4.2-1.2 7-4.3 7-8.6V6l-7-2.8z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 12.1l2 2 4-4.2"/>
+        </svg>
+        <span>Runs in your browser, no sign-up, no tracking</span>
+      </p>
+    </section>
 
     <div class="layout">
       <form id="bill-form" class="card" autocomplete="off" novalidate>
@@ -103,7 +136,7 @@
             <p id="tax-hint" class="hint">Optional. Tip is calculated on the pre-tax amount. Leave blank for no tax.</p>
             <p id="tax-error" class="field-error" hidden></p>
           </div>
-          <div class="segment" aria-label="How tax is applied">
+          <div class="segment segment-long" aria-label="How tax is applied">
             <label class="segment-option">
               <input type="radio" name="tax-mode" value="added" checked>
               <span>Added on top</span>
@@ -136,16 +169,22 @@
           <div id="result-detail"></div>
         </div>
         <div class="receipt-actions">
-          <button type="button" class="copy" id="copy-summary" disabled>Copy summary</button>
+          <button type="button" class="primary" id="copy-summary" disabled>Copy summary</button>
           <p id="copy-status" class="status" aria-live="polite"></p>
         </div>
       </section>
     </div>
+  </main>
 
-    <footer class="colophon">
-      <p>Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.</p>
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Anything saved stays in this browser.</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/NoHateNate/bill-splitter">Source code</a>
+        <a href="https://github.com/sponsors/NoHateNate">GitHub Sponsors</a>
+      </nav>
+    </div>
+  </footer>
 
   <template id="person-template">
     <div class="person">

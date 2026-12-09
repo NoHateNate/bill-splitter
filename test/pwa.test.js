@@ -28,8 +28,8 @@ describe('web app manifest', () => {
     assert.equal(manifest.start_url, './');
     assert.equal(manifest.scope, './');
     assert.equal(manifest.display, 'standalone');
-    assert.equal(manifest.background_color, '#f3efe4');
-    assert.equal(manifest.theme_color, '#f3efe4');
+    assert.equal(manifest.background_color, '#f4f6fb');
+    assert.equal(manifest.theme_color, '#f4f6fb');
   });
 
   it('points at the generated PNG icons', () => {
@@ -60,7 +60,7 @@ describe('service worker', () => {
   const html = read('index.html');
 
   it('precaches the app shell under a versioned cache and deletes older ones', () => {
-    assert.match(source, /const CACHE = 'bill-splitter-v3'/);
+    assert.match(source, /const CACHE = 'bill-splitter-v4'/);
     assert.match(source, /cache\.addAll\(SHELL\)/);
     assert.match(source, /caches\.delete\(key\)/);
     assert.match(app, /serviceWorker\.register\('\.\/sw\.js'/);
@@ -72,7 +72,13 @@ describe('service worker', () => {
     assert.ok(shell.includes('./index.html'));
     assert.ok(shell.includes('./app.js'));
     assert.ok(shell.includes('./split.js'));
+    assert.ok(shell.includes('./theme.css'));
+    assert.ok(shell.includes('./theme.js'));
+    assert.ok(shell.includes('./logo.svg'));
+    assert.ok(shell.includes('./fonts/inter-latin.woff2'));
     assert.equal(shell.includes('./sw.js'), false);
+    assert.match(html, /href="theme\.css"/);
+    assert.match(html, /src="theme\.js"/);
     for (const path of shell) {
       if (path === './') continue;
       statSync(new URL(path.slice(2), root));
