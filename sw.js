@@ -1,13 +1,17 @@
 // Bump CACHE when a precached file changes so activate drops the previous cache.
-const CACHE = 'bill-splitter-v3';
+const CACHE = 'bill-splitter-v4';
 
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './theme.css',
+  './theme.js',
   './app.js',
   './split.js',
+  './logo.svg',
   './favicon.svg',
+  './fonts/inter-latin.woff2',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -45,6 +45,12 @@ No install is required.
 node --test
 ```
 
+## Theme
+
+The shared look lives in `theme.css`, `theme.js`, and `fonts/`. Those files are copied unchanged from [screenshot-search](https://github.com/NoHateNate/screenshot-search). This page's layout is in `styles.css`.
+
+`fonts/inter-latin.woff2` is a Latin subset of Inter, licensed under the SIL Open Font License. The license text is [fonts/OFL.txt](fonts/OFL.txt).
+
 ## License
 
 Released under the [MIT License](LICENSE). Copyright bill-splitter contributors.
