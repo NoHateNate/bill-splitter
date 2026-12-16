@@ -443,3 +443,137 @@ fieldset .segment {
     forced-color-adjust: none;
   }
 }
+
+/* Dark theme, inspired by the Gemini app: a near-black page with a soft
+   purple glow at the top. The glow is a fixed-height layer, so a long
+   page fades to solid dark instead of stretching the gradient.
+   Light theme tokens stay in theme.css. theme.js sets data-theme
+   before first paint, and these overrides apply only in dark mode. */
+
+:root[data-theme="dark"] {
+  --color-bg: #07060b;
+  --color-surface: #16141f;
+  --color-field: #0c0b12;
+  --color-ink: #f7f5fb;
+  --color-muted: #c8c0d4;
+  --color-line: #3a3450;
+  --color-control-line: #7e7698;
+  --color-accent: #c4b6ff;
+  --color-accent-hover: #d5cbff;
+  --color-on-accent: #1a1333;
+  --color-accent-soft: #2a2342;
+  --color-danger: #ffb4bc;
+  --color-danger-soft: #3a2228;
+  --color-badge-bg: #2e2648;
+  --color-badge-ink: #e6deff;
+  --color-focus: #ddd6ff;
+  --color-overlay: rgba(5, 4, 10, 0.78);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] body {
+  position: relative;
+  isolation: isolate;
+}
+
+:root[data-theme="dark"] body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(44rem, 78vh);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 78% at 50% -18%, rgba(176, 96, 255, 0.58), rgba(150, 80, 235, 0.2) 40%, transparent 70%),
+    radial-gradient(ellipse 48% 62% at 84% -8%, rgba(108, 112, 255, 0.4), transparent 64%),
+    radial-gradient(ellipse 42% 54% at 12% -6%, rgba(214, 156, 255, 0.32), transparent 62%),
+    linear-gradient(180deg, rgba(42, 18, 74, 0.55), rgba(18, 10, 32, 0.18) 52%, transparent 100%);
+}
+
+:root[data-theme="dark"] .site-header {
+  /* Opaque, so scrolled form controls do not show through the sticky bar.
+     A slight plum tint keeps it in the same family as the glow. */
+  background: color-mix(in srgb, var(--color-bg) 84%, #3a2468);
+  border-bottom-color: rgba(196, 182, 255, 0.18);
+}
+
+:root[data-theme="dark"] .site-footer {
+  border-top-color: rgba(196, 182, 255, 0.16);
+}
+
+:root[data-theme="dark"] .card {
+  border-color: rgba(196, 182, 255, 0.2);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 4.5rem),
+    var(--color-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    var(--shadow-md);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] button {
+  border-color: var(--color-control-line);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background-color: var(--color-field);
+}
+
+:root[data-theme="dark"] button:hover {
+  border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-control-line));
+  background: color-mix(in srgb, var(--color-bg) 42%, var(--color-surface));
+}
+
+:root[data-theme="dark"] .primary,
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .tip-presets button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:root[data-theme="dark"] .primary:hover,
+:root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .tip-presets button[aria-pressed="true"]:hover {
+  border-color: transparent;
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+:root[data-theme="dark"] input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+:root[data-theme="dark"] select:focus-visible,
+:root[data-theme="dark"] textarea:focus-visible,
+:root[data-theme="dark"] button:focus-visible {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px rgba(196, 182, 255, 0.28);
+}
+
+:root[data-theme="dark"] input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]):focus-visible {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px rgba(255, 180, 188, 0.3);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  background: var(--color-surface);
+  border-color: var(--color-control-line);
+}
+
+@media (forced-colors: active) {
+  :root[data-theme="dark"] body::before {
+    display: none;
+  }
+}
