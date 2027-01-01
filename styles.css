@@ -444,75 +444,138 @@ fieldset .segment {
   }
 }
 
-/* Dark theme, inspired by the Gemini app: a near-black page with a soft
-   purple glow at the top. The glow is a fixed-height layer, so a long
-   page fades to solid dark instead of stretching the gradient.
-   Light theme tokens stay in theme.css. theme.js sets data-theme
-   before first paint, and these overrides apply only in dark mode. */
+/* Freefall glow. Dark is the default look: near-black page, cropped
+   style-ref art as a top band, yellow/orange primary, magenta secondary.
+   Light mode stays available as a warm cream variant. theme.js sets
+   data-theme before first paint. */
+
+:root,
+:root[data-theme="light"] {
+  --color-bg: #fff6ec;
+  --color-surface: #fffaf4;
+  --color-field: #fffaf4;
+  --color-ink: #1c1020;
+  --color-muted: #5c4a55;
+  --color-line: #ead9cc;
+  --color-control-line: #6b2a4a;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-on-accent: #fffaf4;
+  --color-accent-soft: #ffe8d2;
+  --color-secondary: #9e1c2b;
+  --color-danger: #9e1c2b;
+  --color-danger-soft: #fde8e4;
+  --color-badge-bg: #ffe0c2;
+  --color-badge-ink: #7a1f12;
+  --color-focus: #c2410c;
+  --color-overlay: rgba(28, 16, 32, 0.62);
+  --shadow-sm: 0 1px 2px rgba(28, 16, 32, 0.06);
+  --shadow-md: 0 10px 30px rgba(28, 16, 32, 0.08);
+  --shadow-lg: 0 24px 60px rgba(28, 16, 32, 0.16);
+}
 
 :root[data-theme="dark"] {
-  --color-bg: #07060b;
-  --color-surface: #16141f;
-  --color-field: #0c0b12;
-  --color-ink: #f7f5fb;
-  --color-muted: #c8c0d4;
-  --color-line: #3a3450;
-  --color-control-line: #7e7698;
-  --color-accent: #c4b6ff;
-  --color-accent-hover: #d5cbff;
-  --color-on-accent: #1a1333;
-  --color-accent-soft: #2a2342;
+  color-scheme: dark;
+  --color-bg: #0b061d;
+  --color-surface: #140a22;
+  --color-field: #0e0818;
+  --color-ink: #fff6e4;
+  --color-muted: #e4d4f5;
+  --color-line: #3d2a62;
+  --color-control-line: #b089d6;
+  --color-accent: #ffc93c;
+  --color-accent-hover: #ffe27a;
+  --color-on-accent: #0b061d;
+  --color-accent-soft: #2a1848;
+  --color-secondary: #cd3449;
   --color-danger: #ffb4bc;
-  --color-danger-soft: #3a2228;
-  --color-badge-bg: #2e2648;
-  --color-badge-ink: #e6deff;
-  --color-focus: #ddd6ff;
-  --color-overlay: rgba(5, 4, 10, 0.78);
+  --color-danger-soft: #3a1424;
+  --color-badge-bg: #2a1848;
+  --color-badge-ink: #ffe27a;
+  --color-focus: #ffc93c;
+  --color-overlay: rgba(11, 6, 29, 0.78);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.42);
   --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.55);
 }
 
-:root[data-theme="dark"] body {
+:root body {
   position: relative;
   isolation: isolate;
 }
 
-:root[data-theme="dark"] body::before {
+:root[data-theme="light"] body {
+  background:
+    linear-gradient(180deg, #ffe8d2 0%, #fff6ec 18rem, #fff6ec 100%);
+}
+
+:root[data-theme="dark"] body::before,
+:root[data-theme="dark"] body::after {
   content: "";
   position: absolute;
   z-index: -1;
   top: 0;
   left: 0;
   width: 100%;
-  height: min(44rem, 78vh);
   pointer-events: none;
+}
+
+:root[data-theme="dark"] body::before {
+  height: min(36rem, 72vh);
+  background: url("assets/glow-band.webp") center top / cover no-repeat;
+}
+
+:root[data-theme="dark"] body::after {
+  height: min(36rem, 72vh);
   background:
-    radial-gradient(ellipse 90% 78% at 50% -18%, rgba(176, 96, 255, 0.58), rgba(150, 80, 235, 0.2) 40%, transparent 70%),
-    radial-gradient(ellipse 48% 62% at 84% -8%, rgba(108, 112, 255, 0.4), transparent 64%),
-    radial-gradient(ellipse 42% 54% at 12% -6%, rgba(214, 156, 255, 0.32), transparent 62%),
-    linear-gradient(180deg, rgba(42, 18, 74, 0.55), rgba(18, 10, 32, 0.18) 52%, transparent 100%);
+    linear-gradient(180deg, rgba(11, 6, 29, 0.12) 0%, rgba(11, 6, 29, 0.38) 46%, rgba(11, 6, 29, 0.82) 80%, #0b061d 100%),
+    linear-gradient(90deg, rgba(11, 6, 29, 0.28) 0%, rgba(11, 6, 29, 0.06) 42%, transparent 70%);
+}
+
+.brand img {
+  border-radius: 0.5rem;
+}
+
+:root[data-theme="light"] .site-header {
+  background: color-mix(in srgb, var(--color-bg) 88%, #ffe8d2);
+  border-bottom-color: #ead9cc;
 }
 
 :root[data-theme="dark"] .site-header {
-  /* Opaque, so scrolled form controls do not show through the sticky bar.
-     A slight plum tint keeps it in the same family as the glow. */
-  background: color-mix(in srgb, var(--color-bg) 84%, #3a2468);
-  border-bottom-color: rgba(196, 182, 255, 0.18);
+  /* Opaque enough that scrolled controls do not show through. */
+  background: color-mix(in srgb, var(--color-bg) 88%, #271c90);
+  border-bottom-color: rgba(255, 201, 60, 0.22);
 }
 
 :root[data-theme="dark"] .site-footer {
-  border-top-color: rgba(196, 182, 255, 0.16);
+  border-top-color: rgba(255, 201, 60, 0.18);
+}
+
+:root[data-theme="dark"] .hero {
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  margin-inline: calc(-1 * var(--space-2));
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(11, 6, 29, 0.46), rgba(11, 6, 29, 0.7));
 }
 
 :root[data-theme="dark"] .card {
-  border-color: rgba(196, 182, 255, 0.2);
+  border-color: rgba(255, 201, 60, 0.2);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 4.5rem),
+    linear-gradient(180deg, rgba(255, 246, 228, 0.04), transparent 4.5rem),
     var(--color-surface);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 246, 228, 0.06),
     var(--shadow-md);
+}
+
+:root[data-theme="light"] .privacy-note {
+  border-color: color-mix(in srgb, var(--color-accent) 28%, var(--color-line));
+  background: var(--color-accent-soft);
+}
+
+:root[data-theme="dark"] .privacy-note {
+  border-color: rgba(255, 201, 60, 0.35);
+  background: rgba(42, 24, 72, 0.82);
 }
 
 :root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
@@ -528,25 +591,58 @@ fieldset .segment {
   background-color: var(--color-field);
 }
 
-:root[data-theme="dark"] button:hover {
+:root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] button {
+  border-color: var(--color-control-line);
+}
+
+:root[data-theme="dark"] button:hover,
+:root[data-theme="light"] button:hover {
   border-color: color-mix(in srgb, var(--color-ink) 22%, var(--color-control-line));
   background: color-mix(in srgb, var(--color-bg) 42%, var(--color-surface));
 }
 
-:root[data-theme="dark"] .primary,
-:root[data-theme="dark"] .btn-primary,
-:root[data-theme="dark"] .tip-presets button[aria-pressed="true"] {
+:root .primary,
+:root .btn-primary,
+:root .tip-presets button[aria-pressed="true"],
+:root .segment-option input:checked + span {
   border-color: transparent;
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-:root[data-theme="dark"] .primary:hover,
-:root[data-theme="dark"] .btn-primary:hover,
-:root[data-theme="dark"] .tip-presets button[aria-pressed="true"]:hover {
+:root .primary:hover,
+:root .btn-primary:hover,
+:root .tip-presets button[aria-pressed="true"]:hover {
   border-color: transparent;
   background: var(--color-accent-hover);
   color: var(--color-on-accent);
+}
+
+:root[data-theme="dark"] .add-person {
+  border-color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 22%, var(--color-surface));
+  color: var(--color-ink);
+}
+
+:root[data-theme="dark"] .add-person:hover {
+  border-color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 34%, var(--color-surface));
+}
+
+:root[data-theme="light"] .add-person {
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+:root a {
+  color: var(--color-accent);
+}
+
+:root a:hover {
+  color: var(--color-accent-hover);
 }
 
 :root[data-theme="dark"] input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]) {
@@ -554,15 +650,15 @@ fieldset .segment {
   background-color: var(--color-danger-soft);
 }
 
-:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):focus-visible,
-:root[data-theme="dark"] select:focus-visible,
-:root[data-theme="dark"] textarea:focus-visible,
-:root[data-theme="dark"] button:focus-visible {
+:root input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+:root select:focus-visible,
+:root textarea:focus-visible,
+:root button:focus-visible {
   border-color: var(--color-focus);
-  box-shadow: 0 0 0 3px rgba(196, 182, 255, 0.28);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 38%, transparent);
 }
 
-:root[data-theme="dark"] input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]):focus-visible {
+:root input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]):focus-visible {
   border-color: var(--color-danger);
   box-shadow: 0 0 0 3px rgba(255, 180, 188, 0.3);
 }
@@ -572,8 +668,46 @@ fieldset .segment {
   border-color: var(--color-control-line);
 }
 
+:root[data-theme="dark"] .status {
+  color: var(--color-muted);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #b9a8d4;
+}
+
+:root[data-theme="dark"] button:disabled,
+:root[data-theme="dark"] .primary:disabled {
+  opacity: 1;
+  background: var(--color-accent-soft);
+  border-color: var(--color-control-line);
+  color: var(--color-muted);
+}
+
+:root[data-theme="light"] button:disabled,
+:root[data-theme="light"] .primary:disabled {
+  opacity: 1;
+  background: var(--color-accent-soft);
+  border-color: var(--color-control-line);
+  color: var(--color-muted);
+}
+
+@media (max-width: 640px) {
+  :root[data-theme="dark"] body::before,
+  :root[data-theme="dark"] body::after {
+    height: min(28rem, 64vh);
+  }
+
+  :root[data-theme="dark"] .hero {
+    padding: var(--space-3);
+    margin-inline: 0;
+  }
+}
+
 @media (forced-colors: active) {
-  :root[data-theme="dark"] body::before {
+  :root[data-theme="dark"] body::before,
+  :root[data-theme="dark"] body::after {
     display: none;
   }
 }

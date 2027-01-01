@@ -1,5 +1,7 @@
 # Bill splitter
 
+![Bill splitter](docs/banner.png)
+
 A tip calculator and bill splitter that runs in the browser. No account, no tracking, and no build step.
 
 Privacy: runs 100% in your browser. No account, no tracking, and your data never leaves your device. Anything saved is stored only in this browser.
@@ -47,9 +49,9 @@ node --test
 
 ## Theme
 
-The shared look lives in `theme.css`, `theme.js`, and `fonts/`. Those files are copied unchanged from [screenshot-search](https://github.com/NoHateNate/screenshot-search). This page's layout is in `styles.css`.
+The default look is a near-black page with a thermal glow band cropped from the Freefall reference art. Buttons, links, and focus rings use the glow yellow and orange, with magenta as a secondary accent. Light mode is a warm cream variant. Layout stays in `styles.css`. Shared type, spacing, and the theme toggle still come from `theme.css`, `theme.js`, and `fonts/`.
 
-`fonts/inter-latin.woff2` is a Latin subset of Inter, licensed under the SIL Open Font License. The license text is [fonts/OFL.txt](fonts/OFL.txt).
+`fonts/inter-latin.woff2` is a Latin subset of Inter, licensed under the SIL Open Font License. The license text is [fonts/OFL.txt](fonts/OFL.txt). The glow art is cropped, rotated, and scaled from `assets/style-ref.png`.
 
 ## License
 

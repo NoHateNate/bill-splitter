@@ -2,7 +2,7 @@
    saved choice is applied before the first paint. A control with
    [data-theme-toggle] switches between light and dark. The choice is
    stored in localStorage under the key "theme". With no saved choice,
-   the page follows prefers-color-scheme. */
+   the page uses the dark glow theme. */
 (function () {
   var KEY = "theme";
   var root = document.documentElement;
@@ -21,7 +21,7 @@
 
   function effective() {
     if (stored === "light" || stored === "dark") return stored;
-    return media.matches ? "dark" : "light";
+    return "dark";
   }
 
   function applyAttribute() {

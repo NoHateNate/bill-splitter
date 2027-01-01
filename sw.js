@@ -11,6 +11,8 @@ const SHELL = [
   './split.js',
   './logo.svg',
   './favicon.svg',
+  './favicon-32.png',
+  './assets/glow-band.webp',
   './fonts/inter-latin.woff2',
   './manifest.webmanifest',
   './icons/icon-192.png',
